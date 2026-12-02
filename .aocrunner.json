@@ -5,30 +5,30 @@
   "days": [
     {
       "part1": {
-        "solved": false,
+        "solved": true,
         "result": "134626765",
         "attempts": [],
-        "time": 0.964783
+        "time": 0.961673
       },
       "part2": {
-        "solved": false,
+        "solved": true,
         "result": "220355787",
         "attempts": [],
-        "time": 0.909156
+        "time": 0.906036
       }
     },
     {
       "part1": {
-        "solved": false,
+        "solved": true,
         "result": "3958",
         "attempts": [],
-        "time": 0.04764
+        "time": 0.049778
       },
       "part2": {
-        "solved": false,
+        "solved": true,
         "result": "6511",
         "attempts": [],
-        "time": 0.549155
+        "time": 0.577745
       }
     },
     {
