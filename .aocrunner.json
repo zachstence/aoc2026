@@ -33,10 +33,10 @@
     },
     {
       "part1": {
-        "solved": false,
-        "result": null,
+        "solved": true,
+        "result": "283",
         "attempts": [],
-        "time": null
+        "time": 1.156669
       },
       "part2": {
         "solved": false,
