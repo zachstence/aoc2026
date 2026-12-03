@@ -2,9 +2,21 @@ import run from "aocrunner";
 
 type Char = "#" | ".";
 type Map = Char[][];
+type Coord = { r: number; c: number };
 
 const parseInput = (rawInput: string): Map =>
   rawInput.split("\n").map((line) => line.split("") as Char[]);
+
+const getSquareCoords = (
+  tl: Coord,
+  size: number,
+): { tl: Coord; tr: Coord; bl: Coord; br: Coord } => {
+  const { r, c } = tl;
+  const tr = { r, c: c + size };
+  const bl = { r: r + size, c };
+  const br = { r: r + size, c: c + size };
+  return { tl, tr, bl, br };
+};
 
 const part1 = (rawInput: string) => {
   const map = parseInput(rawInput);
@@ -17,9 +29,10 @@ const part1 = (rawInput: string) => {
       if (charTL !== "#") continue;
 
       for (let size = 1; size < mapSize - r; size++) {
-        const charTR = map[r][c + size]!;
-        const charBL = map[r + size][c]!;
-        const charBR = map[r + size][c + size]!;
+        const { tr, bl, br } = getSquareCoords({ r, c }, size);
+        const charTR = map[tr.r][tr.c]!;
+        const charBL = map[bl.r][bl.c]!;
+        const charBR = map[br.r][br.c]!;
         if (charTR !== "#" || charBL !== "#" || charBR !== "#") continue;
 
         // console.log("Found square", { r1, c1, r2, c2 });
