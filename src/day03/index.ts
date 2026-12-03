@@ -8,13 +8,16 @@ const parseInput = (rawInput: string): Map =>
   rawInput.split("\n").map((line) => line.split("") as Char[]);
 
 const getSquareCoords = (
-  tl: Coord,
+  anchor: Coord,
   size: number,
+  rotation = 0,
 ): { tl: Coord; tr: Coord; bl: Coord; br: Coord } => {
-  const { r, c } = tl;
-  const tr = { r, c: c + size };
-  const bl = { r: r + size, c };
-  const br = { r: r + size, c: c + size };
+  const { r, c } = anchor;
+  const tl = { r: r, c: c + rotation };
+  const tr = { r: r + rotation, c: c + size };
+  const bl = { r: r + size - rotation, c };
+  const br = { r: r + size, c: c + size - rotation };
+
   return { tl, tr, bl, br };
 };
 
@@ -35,7 +38,6 @@ const part1 = (rawInput: string) => {
         const charBR = map[br.r][br.c]!;
         if (charTR !== "#" || charBL !== "#" || charBR !== "#") continue;
 
-        // console.log("Found square", { r1, c1, r2, c2 });
         count++;
       }
     }
@@ -45,9 +47,34 @@ const part1 = (rawInput: string) => {
 };
 
 const part2 = (rawInput: string) => {
-  const input = parseInput(rawInput);
+  const map = parseInput(rawInput);
+  const mapSize = map.length;
 
-  return;
+  let count = 0;
+  for (let r = 0; r < map.length; r++) {
+    for (let c = 0; c < map[r].length; c++) {
+      for (let size = 1; size < mapSize - r; size++) {
+        for (let rotation = 0; rotation < size; rotation++) {
+          const { tl, tr, bl, br } = getSquareCoords({ r, c }, size, rotation);
+          const charTL = map[tl.r][tl.c]!;
+          const charTR = map[tr.r][tr.c]!;
+          const charBL = map[bl.r][bl.c]!;
+          const charBR = map[br.r][br.c]!;
+          if (
+            charTL !== "#" ||
+            charTR !== "#" ||
+            charBL !== "#" ||
+            charBR !== "#"
+          )
+            continue;
+
+          count++;
+        }
+      }
+    }
+  }
+
+  return count.toString();
 };
 
 run({
@@ -159,10 +186,94 @@ run({
   },
   part2: {
     tests: [
-      // {
-      //   input: ``,
-      //   expected: "",
-      // },
+      {
+        input: `
+#...#
+.....
+.....
+.....
+#...#
+`,
+        expected: "1",
+      },
+      {
+        input: `
+.#...
+....#
+.....
+#....
+...#.
+`,
+        expected: "1",
+      },
+      {
+        input: `
+..#..
+.....
+#...#
+.....
+..#..
+`,
+        expected: "1",
+      },
+      {
+        input: `
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+`,
+        expected: "1",
+      },
+      {
+        input: `
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+`,
+        expected: "6",
+      },
+      {
+        input: `
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+`,
+        expected: "6",
+      },
+      {
+        input: `
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+`,
+        expected: "5",
+      },
+      {
+        input: `
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+`,
+        expected: "196",
+      },
     ],
     solution: part2,
   },
