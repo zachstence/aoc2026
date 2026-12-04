@@ -1,0 +1,88 @@
+import run from "aocrunner";
+import assert from "node:assert";
+
+type Char = string;
+
+const parseInput = (rawInput: string): Char[][] =>
+  rawInput.split("\n").map((line) => line.split(""));
+
+const isValidInstructions = (
+  instructions: string,
+  barcode: string,
+): boolean => {
+  for (let i = 0; i < barcode.length; i++) {
+    const expected = barcode[i]!;
+    if (expected === "?") continue;
+    const instruction = instructions[i % instructions.length];
+    if (instruction !== expected) return false;
+  }
+  return true;
+};
+
+const part1 = (rawInput: string) => {
+  const damagedBarcodes = parseInput(rawInput);
+
+  let total = 0;
+  for (const damagedBarcode of damagedBarcodes) {
+    console.log("=".repeat(50));
+    console.log("barcode", damagedBarcode.join(""));
+
+    const usableChars = new Set(damagedBarcode.filter((c) => c !== "?"));
+    console.log("usableChars", usableChars);
+    if (usableChars.size === 0 || usableChars.size === 1) {
+      total += 1;
+      continue;
+    }
+  }
+
+  return total.toString();
+};
+
+const part2 = (rawInput: string) => {
+  const input = parseInput(rawInput);
+
+  return;
+};
+
+assert(isValidInstructions("rgb", "rgbrgbrgbr"));
+assert(isValidInstructions("vr", "?rv"));
+assert(isValidInstructions("ovyvo", "o??v???y"));
+assert(isValidInstructions("bvbg", "??bg?v??"));
+assert(isValidInstructions("b", "??b?????"));
+assert(isValidInstructions("r", "???"));
+
+run({
+  part1: {
+    tests: [
+      { input: "rgbrgbrgbr", expected: "3" },
+      { input: "?rv", expected: "2" },
+      { input: "o??v???y", expected: "5" },
+      { input: "??bg?v??", expected: "4" },
+      { input: "??b?????", expected: "1" },
+      { input: "???", expected: "1" },
+      //       {
+      //         input: `
+      // rgbrgbrgbr
+      // ?rv
+      // o??v???y
+      // ??bg?v??
+      // ??b?????
+      // ???
+      // `,
+      //         expected: "16",
+      //       },
+    ],
+    solution: part1,
+  },
+  part2: {
+    tests: [
+      // {
+      //   input: ``,
+      //   expected: "",
+      // },
+    ],
+    solution: part2,
+  },
+  trimTestInputs: true,
+  onlyTests: true,
+});
