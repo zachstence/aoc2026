@@ -3,8 +3,7 @@ import assert from "node:assert";
 
 type Char = string;
 
-const parseInput = (rawInput: string): Char[][] =>
-  rawInput.split("\n").map((line) => line.split(""));
+const parseInput = (rawInput: string): string => rawInput;
 
 const isValidInstructions = (
   instructions: string,
@@ -19,9 +18,7 @@ const isValidInstructions = (
   return true;
 };
 
-const part1 = (rawInput: string) => {
-  const damagedBarcodes = parseInput(rawInput);
-
+const solve = (damagedBarcodes: Char[][]) => {
   let total = 0;
   for (const damagedBarcode of damagedBarcodes) {
     // console.log("=".repeat(50));
@@ -80,10 +77,14 @@ const part1 = (rawInput: string) => {
   return total.toString();
 };
 
-const part2 = (rawInput: string) => {
-  const input = parseInput(rawInput);
+const part1 = (rawInput: string) => {
+  const damagedBarcodes = rawInput.split("\n").map((line) => line.split(""));
+  return solve(damagedBarcodes);
+};
 
-  return;
+const part2 = (rawInput: string) => {
+  const damagedBarcode = rawInput.replaceAll("\n", "").split("");
+  return solve([damagedBarcode]);
 };
 
 assert(isValidInstructions("rgb", "rgbrgbrgbr"));
@@ -122,10 +123,25 @@ o??v???y
   },
   part2: {
     tests: [
-      // {
-      //   input: ``,
-      //   expected: "",
-      // },
+      {
+        input: `
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+`,
+        expected: "16",
+      },
     ],
     solution: part2,
   },
