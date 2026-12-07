@@ -54,6 +54,8 @@ Doesn't work because
 
 ---
 
+# o??v???y
+
 o??v???y
 00000000
 01010101
@@ -104,3 +106,22 @@ now all of these are valid solutions, pick the one with lowest indices overall
 o1234o12 ✓ (v=3, y=2)
 
 01234 -> length 5
+
+# ??bg?v??
+
+??bg?v??
+00000000 X (b=0, g=0, v=0)
+01010101 X (b=0, g=1, v=1)
+01201201 X (b=2, g=2, v=2)
+01230123 ✓ (b=2, g=3, v=1)
+01234012 ✓ (b=2, g=3, v=0)
+01234501 ✓ (b=2, g=3, v=5) these last ones are all the same, we only need to go as far as the last non-? char
+01234560 ✓ (b=2, g=3, v=5)
+01234567 ✓ (b=2, g=3, v=5)
+
+delete any lines where 2 chars share an index
+
+??bg?v??
+01230123 <- length 4 ✓ .vbg aka bvbg
+01234012 <- length 5
+01234501 <- length 6
