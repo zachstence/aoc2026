@@ -24,15 +24,57 @@ const part1 = (rawInput: string) => {
 
   let total = 0;
   for (const damagedBarcode of damagedBarcodes) {
-    console.log("=".repeat(50));
-    console.log("barcode", damagedBarcode.join(""));
+    // console.log("=".repeat(50));
+    // console.log("barcode", damagedBarcode.join(""));
 
-    const usableChars = new Set(damagedBarcode.filter((c) => c !== "?"));
-    console.log("usableChars", usableChars);
-    if (usableChars.size === 0 || usableChars.size === 1) {
-      total += 1;
-      continue;
+    const indicesToCheck = damagedBarcode
+      .map((c, i) => (c === "?" ? undefined : i))
+      .filter((x): x is NonNullable<typeof x> => x !== undefined);
+    const maxPossibleLength = (indicesToCheck.at(-1) ?? -1) + 1;
+    // console.log({ indicesToCheck, maxPossibleLength });
+
+    let length = 1;
+    for (; length <= maxPossibleLength; length++) {
+      // console.group("LENGTH", length);
+      const map = new Map<number, Char>();
+      let found = false;
+      for (const i of indicesToCheck) {
+        const color = damagedBarcode[i];
+        const capped = i % length;
+        // console.log({ i, capped, color });
+        const existing = map.get(capped);
+        if (existing && existing !== color) {
+          // console.log("no work");
+          found = false;
+          break;
+        }
+        map.set(capped, color);
+        found = true;
+      }
+      // console.groupEnd();
+
+      if (found) {
+        // const instructions = Array.from({ length }).map(
+        //   (_, i) => map.get(i) ?? ".",
+        // );
+        // const isValid = isValidInstructions(
+        //   instructions.join(""),
+        //   damagedBarcode.join(""),
+        // );
+        // if (!isValid) {
+        //   console.log({
+        //     damagedBarcode,
+        //     instructions,
+        //     isValid,
+        //   });
+        // }
+        break;
+      } else {
+        // console.error("DIDNT FIND A SOLUTION");
+      }
     }
+
+    total += length;
   }
 
   return total.toString();
@@ -60,17 +102,21 @@ run({
       { input: "??bg?v??", expected: "4" },
       { input: "??b?????", expected: "1" },
       { input: "???", expected: "1" },
-      //       {
-      //         input: `
-      // rgbrgbrgbr
-      // ?rv
-      // o??v???y
-      // ??bg?v??
-      // ??b?????
-      // ???
-      // `,
-      //         expected: "16",
-      //       },
+      {
+        input: `
+rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???
+`,
+        expected: "16",
+      },
+      {
+        input: `bbo`,
+        expected: "3",
+      },
     ],
     solution: part1,
   },
@@ -84,5 +130,5 @@ run({
     solution: part2,
   },
   trimTestInputs: true,
-  onlyTests: true,
+  onlyTests: false,
 });

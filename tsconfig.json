@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "es2020",
     "module": "es2020",
+    "lib": ["ESNext"],
     "removeComments": true,
     "declaration": true,
     "outDir": "./dist",
@@ -12,12 +13,6 @@
     "forceConsistentCasingInFileNames": true,
     "importHelpers": true
   },
-  "include": [
-    "src"
-  ],
-  "exclude": [
-    "node_modules",
-    "src/**/*.test.ts",
-    "src/**/*.temp.ts"
-  ]
+  "include": ["src"],
+  "exclude": ["node_modules", "src/**/*.test.ts", "src/**/*.temp.ts"]
 }
