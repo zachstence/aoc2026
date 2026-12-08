@@ -64,10 +64,41 @@ const part1 = (rawInput: string) => {
   return sum.toString();
 };
 
-const part2 = (rawInput: string) => {
-  const input = parseInput(rawInput);
+/** Remove and return the first element of a set in O(n) time */
+const unshiftSet = <T>(set: Set<T>): T | undefined => {
+  if (set.size === 0) return undefined;
+  const toUnshift = set.values().next().value!;
+  set.delete(toUnshift);
+  return toUnshift;
+};
 
-  return;
+const part2 = (rawInput: string) => {
+  const buttons = parseInput(rawInput);
+
+  const processed = new Set<number>();
+  const toProcess = new Set<number>([0]);
+
+  while (toProcess.size > 0) {
+    const current = unshiftSet(toProcess)!;
+    if (processed.has(current)) {
+      // console.debug(`Already processed ${current}, skipping`);
+      continue;
+    }
+
+    for (const button of buttons) {
+      const result = button.exec(current);
+      if (result === current || result.toFixed(0).length > 4) continue;
+      toProcess.add(result);
+    }
+    processed.add(current);
+    // console.debug(`Done processing ${current}`);
+  }
+
+  // console.debug(`Processed ${processed.size} numbers`);
+
+  const sum = processed.values().reduce((sum, n) => sum + n, 0);
+
+  return sum.toString();
 };
 
 run({
@@ -82,10 +113,10 @@ run({
   },
   part2: {
     tests: [
-      // {
-      //   input: ``,
-      //   expected: "",
-      // },
+      {
+        input: `[9] [*9] [/2] [1->9] [oct] [bksp]`,
+        expected: "35332647",
+      },
     ],
     solution: part2,
   },
