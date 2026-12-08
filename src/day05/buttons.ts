@@ -67,7 +67,7 @@ const backspaceFactory = (): ButtonExec => (current: number) => {
 export const parseButton = (str: string): Button => {
   const end = str.length - 1;
   if (str === "[bksp]") {
-    console.log("parsed backspace", str);
+    // console.log("parsed backspace", str);
     return {
       str,
       type: "backspace",
@@ -75,7 +75,7 @@ export const parseButton = (str: string): Button => {
     };
   }
   if (str === "[oct]") {
-    console.log("parsed octal", str);
+    // console.log("parsed octal", str);
     return {
       str,
       type: "octal",
@@ -84,7 +84,7 @@ export const parseButton = (str: string): Button => {
   }
   if (str[1] === "*") {
     const a = parseInt(str.substring(2, end));
-    console.log("parsed multiply", { str, a });
+    // console.log("parsed multiply", { str, a });
     return {
       str,
       type: "multiply",
@@ -94,7 +94,7 @@ export const parseButton = (str: string): Button => {
   }
   if (str[1] === "/") {
     const a = parseInt(str.substring(2, end));
-    console.log("parsed divide", { str, a });
+    // console.log("parsed divide", { str, a });
     return {
       str,
       type: "divide",
@@ -106,7 +106,7 @@ export const parseButton = (str: string): Button => {
     const dashIndex = str.indexOf("-");
     const a = parseInt(str.substring(1, dashIndex));
     const b = parseInt(str.substring(dashIndex + 2, end));
-    console.log("parsed replace", { str, a, b });
+    // console.log("parsed replace", { str, a, b });
     return {
       str,
       type: "replace",
@@ -116,7 +116,7 @@ export const parseButton = (str: string): Button => {
   }
 
   const a = parseInt(str.substring(1, end));
-  console.log("parsed append", { str, a });
+  // console.log("parsed append", { str, a });
   return {
     str,
     type: "append",

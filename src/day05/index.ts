@@ -55,11 +55,11 @@ const part1 = (rawInput: string) => {
     i++;
   }
 
-  Array.from(map.entries())
-    .sort(([a], [b]) => a - b)
-    .forEach(([result, perm]) =>
-      console.log(`${result}: ${perm.map((i) => buttons[i].str).join("")}`),
-    );
+  // Array.from(map.entries())
+  //   .sort(([a], [b]) => a - b)
+  //   .forEach(([result, perm]) =>
+  //     console.log(`${result}: ${perm.map((i) => buttons[i].str).join("")}`),
+  //   );
 
   return sum.toString();
 };
