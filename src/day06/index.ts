@@ -117,50 +117,45 @@ const part2 = (rawInput: string) => {
   const grid = Array.from({ length: squareSize }).map(() =>
     Array.from({ length: squareSize }),
   );
-  displayGrid(grid, 4);
 
-  const outerCorners = input.lightIds
+  // Start at a corner
+  let current = input.lightIds
     .values()
-    .filter((lightId) => input.connections.get(lightId)!.length === 2)
-    .toArray();
-  const outerEdges = input.lightIds
-    .values()
-    .filter((lightId) => input.connections.get(lightId)!.length === 3)
-    .toArray();
-
-  console.log({ outerCorners, outerEdges });
-
-  const sortedOuterCorners = [outerCorners[0]];
-
-  let current = outerCorners[0];
+    .find((lightId) => input.connections.get(lightId)!.length === 2)!;
   const visited = new Set([current]);
-  for (
-    let i = 0;
-    sortedOuterCorners.length < 4 && i < 3 * squareSize - 3;
-    i++
-  ) {
-    const next = input.connections
+
+  for (let i = 0; i < input.lightIds.size - 1; i++) {
+    console.group({ i, current });
+    const connectedToCurrentNotVisited = input.connections
       .get(current)!
-      .find(
-        (connected) =>
-          !visited.has(connected) &&
-          (outerCorners.includes(connected) || outerEdges.includes(connected)),
-      );
-    if (!next)
-      throw new Error(
-        `Found no valid connections to ${current}, ${{ visited }}`,
-      );
+      .map((id) => ({
+        id,
+        visited: visited.has(id),
+        connections: input.connections.get(id)!.length,
+        nonVisitedConnections: input.connections
+          .get(id)!
+          .filter((id2) => !visited.has(id2)).length,
+      }))
+      .filter((o) => !o.visited);
+    console.log({ connectedToCurrent: connectedToCurrentNotVisited });
 
-    const nextIsCorner = outerCorners.includes(next);
-    if (nextIsCorner) {
-      sortedOuterCorners.push(next);
-    }
-
+    const next = connectedToCurrentNotVisited.sort((a, b) => {
+      if (a.connections < b.connections) return -1;
+      if (a.nonVisitedConnections < b.nonVisitedConnections) return -1;
+      return 1;
+    })[0]!.id;
     current = next;
     visited.add(current);
+
+    // Set item in grid
+    const r = 0;
+    const c = 0;
+    grid[r][c] = current;
+
+    console.groupEnd();
   }
 
-  console.log({ sortedOuterCorners });
+  console.log({ visited });
 
   return;
 };
@@ -201,5 +196,5 @@ run({
     solution: part2,
   },
   trimTestInputs: true,
-  onlyTests: false,
+  onlyTests: true,
 });
